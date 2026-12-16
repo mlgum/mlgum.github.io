@@ -17,6 +17,7 @@ const Head = ({ title, description, image }) => {
             defaultTitle: title
             defaultDescription: description
             siteUrl
+            canonicalUrl
             defaultImage: image
             twitterUsername
           }
@@ -29,6 +30,7 @@ const Head = ({ title, description, image }) => {
     defaultTitle,
     defaultDescription,
     siteUrl,
+    canonicalUrl,
     defaultImage,
     twitterUsername,
   } = site.siteMetadata;
@@ -38,12 +40,14 @@ const Head = ({ title, description, image }) => {
     description: description || defaultDescription,
     image: `${siteUrl}${image || defaultImage}`,
     url: `${siteUrl}${pathname}`,
+    canonical: `${canonicalUrl}${pathname.endsWith('/') ? pathname : `${pathname}/`}`,
   };
 
   return (
     <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
       <html lang="en" />
 
+      <link rel="canonical" href={seo.canonical} />
       <meta name="description" content={seo.description} />
       <meta name="image" content={seo.image} />
 
