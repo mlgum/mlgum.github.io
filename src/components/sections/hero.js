@@ -79,16 +79,17 @@ const Hero = () => {
     </>
   );
   const two = <h2 className="big-heading">Ann Naser Nabil</h2>;
-  const three = <h3 className="big-heading">AI & ML Engineer</h3>;
+  const three = <h3 className="big-heading">Researcher and AI systems builder</h3>;
   const four = (
     <>
       <p>
-        Hi, I’m a data scientist, writer, and creative thinker based in Bangladesh. With a strong
-        background in economics and machine learning, I specialize in turning data into meaningful
-        insights and building smart, practical solutions. Beyond data, I write, paint, and explore
-        the intersections of technology, psychology, and storytelling. Whether it’s coding a model,
-        crafting a compelling story, or sketching an idea — I’m driven by curiosity and a love for
-        learning.
+        Hi, I’m a data scientist, writer, and creative thinker based in Dhaka, Bangladesh. I’m
+        completing an MSc in Economics at Jahangirnagar University and I’m lead technical architect
+        at Doshomik IELTS. With a strong background in economics and machine learning, I specialize
+        in turning data into meaningful insights and building smart, practical solutions. Beyond
+        data, I write, paint, and explore the intersections of technology, psychology, and
+        storytelling. Whether it’s coding a model, crafting a compelling story, or sketching an idea
+        — I’m driven by curiosity and a love for learning.
       </p>
       <p>
         Today my research and engineering live at{' '}

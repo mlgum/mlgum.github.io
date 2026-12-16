@@ -8,7 +8,7 @@ module.exports = {
     },
     {
       name: 'GitHub',
-      url: 'https://github.com/AnnNaserNabil',
+      url: 'https://github.com/nabil0x',
     },
     {
       name: 'Instagram',
@@ -16,7 +16,7 @@ module.exports = {
     },
     {
       name: 'Twitter',
-      url: 'https://twitter.com/ann_naser',
+      url: 'https://x.com/ann_naser',
     },
     {
       name: 'Linkedin',

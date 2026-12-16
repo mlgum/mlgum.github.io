@@ -150,8 +150,14 @@ const About = () => {
             <p>
               Hi, I'm Ann Naser Nabil — a data scientist by training, a writer by passion, and a
               lifelong explorer of ideas that bridge logic and creativity. With a background in
-              economics and computer science, I specialize in making sense of complex data to tell
-              meaningful stories — whether through models, visuals, code, or words.
+              economics, I specialize in making sense of complex data to tell meaningful stories —
+              whether through models, visuals, code, or words.
+            </p>
+
+            <p>
+              Right now I'm completing an MSc in Economics at Jahangirnagar University. I'm lead
+              technical architect at Doshomik IELTS, an AI engineer at B2G Soft, Research Operation
+              Lead at ResearchDen, where I work on Bangla NLP, and Lead Researcher at LILA Lab.
             </p>
 
             <p>

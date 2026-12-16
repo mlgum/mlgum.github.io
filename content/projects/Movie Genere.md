@@ -1,7 +1,7 @@
 ---
 date: '2023-04-15'
 title: 'Movie Genre Trend Analysis (2010-2020)'
-github: 'https://github.com/AnnNaserNabil/movie-genre-trends'
+github: ''
 external: ''
 tech:
   - Python

@@ -1,7 +1,7 @@
 ---
 date: '2024-04-05'
 title: 'Debate Agent: AI for Structured Argumentation and Debate'
-github: 'https://github.com/AnnNaserNabil/debate-agent'
+github: ''
 external: ''
 tech:
   - Python

@@ -4,8 +4,8 @@ module.exports = {
   siteMetadata: {
     title: 'Ann Naser Nabil',
     description:
-      'AI & ML Engineer.',
-    siteUrl: 'https://agentsatwork.github.io', // No trailing slash allowed!
+      'Researcher and AI systems builder in Dhaka. Writing, projects, and where it started: bylines in five national newspapers since 16.',
+    siteUrl: 'https://ubermensch.is-a.dev', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@ann_naser',
   },

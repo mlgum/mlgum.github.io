@@ -4,7 +4,7 @@ title: 'Independent Developer'
 company: 'GitHub / Self-Initiated Projects'
 location: 'Remote'
 range: '2022 – Present'
-url: 'https://github.com/AnnNaserNabil'
+url: 'https://github.com/nabil0x'
 ---
 
 - Developed and maintained a variety of open-source projects spanning data science tools, web applications, and productivity utilities

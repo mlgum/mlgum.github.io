@@ -4,7 +4,6 @@ title: 'Satirical Writer & Contributor'
 company: 'Earki'
 location: 'Dhaka, Bangladesh'
 range: '2018 – Present'
-url: 'https://www.earki.com/ann-naser-nabil'
 ---
 
 - Wrote and published satirical pieces that blend humor, social critique, and political commentary, resonating with a wide urban Bengali audience

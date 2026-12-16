@@ -56,8 +56,11 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        I’m currently looking for any new opportunities & Colaboration, my inbox is always open.
-        Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+        <a className="inline-link" href="https://glyphsmith.dev/#contact">
+          Open to commissions
+        </a>{' '}
+        through Glyphsmith, and my inbox is always open for collaboration. Whether you have a
+        question or just want to say hi, I’ll try my best to get back to you!
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>

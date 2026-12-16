@@ -1,7 +1,7 @@
 ---
 date: '2024-03-12'
 title: 'Philosopher Agent: AI-Powered Philosophical Dialogue'
-github: 'https://github.com/AnnNaserNabil/philosopher-agent'
+github: ''
 external: ''
 tech:
   - Python

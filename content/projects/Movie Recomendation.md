@@ -1,7 +1,7 @@
 ---
 date: '2023-06-10'
 title: 'Movie Recommendation System by Mood, Genre, and Era'
-github: 'https://github.com/AnnNaserNabil/movie-recommendation-system'
+github: 'https://github.com/nabil0x/Watch-movies-based-on-current-mood-Genre-or-Specific-era'
 external: ''
 tech:
   - Python

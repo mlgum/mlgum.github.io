@@ -1,7 +1,7 @@
 ---
 date: '2024-02-28'
 title: 'Writer Agent: AI-Assisted Creative Writing Companion'
-github: 'https://github.com/AnnNaserNabil/writer-agent'
+github: ''
 external: ''
 tech:
   - Python

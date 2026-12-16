@@ -1,7 +1,7 @@
 ---
 date: '2024-03-20'
 title: 'Psychologist Agent: AI-Driven Emotional Support Chatbot'
-github: 'https://github.com/AnnNaserNabil/psychologist-agent'
+github: ''
 external: ''
 tech:
   - Python
