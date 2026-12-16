@@ -74,6 +74,13 @@ const Hero = () => {
         crafting a compelling story, or sketching an idea — I’m driven by curiosity and a love for
         learning.
       </p>
+      <p>
+        Today my research and engineering live at{' '}
+        <a className="inline-link" href="https://glyphsmith.dev/" rel="me">
+          Glyphsmith
+        </a>
+        , my independent practice.
+      </p>
     </>
   );
   const five = (

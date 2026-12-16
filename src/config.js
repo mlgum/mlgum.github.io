@@ -49,6 +49,10 @@ module.exports = {
       name:'Blog',
       url:'http://ubermensch.is-a.dev/blog/'
     },
+    {
+      name: 'Glyphsmith',
+      url: 'https://glyphsmith.dev/',
+    },
      {
       name: 'Find Me On',
       url: 'https://bit.ly/m/Ubermensch',
