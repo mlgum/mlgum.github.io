@@ -40,6 +40,23 @@ const StyledSocialLinks = styled.div`
   }
 `;
 
+const StyledSites = styled.nav`
+  max-width: 640px;
+  margin: 0 auto 14px;
+  color: var(--light-slate);
+  font-family: var(--font-mono);
+  font-size: var(--fz-xxs);
+  line-height: 2;
+
+  a {
+    color: var(--light-slate);
+    &:hover,
+    &:focus {
+      color: var(--green);
+    }
+  }
+`;
+
 const StyledCredit = styled.div`
   color: var(--light-slate);
   font-family: var(--font-mono);
@@ -103,6 +120,8 @@ const Footer = () => {
             ))}
         </ul>
       </StyledSocialLinks>
+
+      <StyledSites aria-label="My other sites"><a href="https://glyphsmith.dev/" rel="me">glyphsmith.dev</a> · <a href="https://ann.iam.bd/" rel="me">ann.iam.bd</a> · <a href="https://nabil.iam.bd/" rel="me">nabil.iam.bd</a> · <a href="https://nabil.ami.bd/" rel="me">nabil.ami.bd</a> · <a href="https://nabil.dev.bd/" rel="me">nabil.dev.bd</a> · <a href="https://ann-naser-nabil.github.io/" rel="me">ann-naser-nabil.github.io</a></StyledSites>
 
       <StyledCredit tabindex="-1">
         <a href="https://github.com/bchiang7/v4">
