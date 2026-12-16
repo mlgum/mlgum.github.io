@@ -1,26 +1,77 @@
 import { css } from 'styled-components';
 
-const button = css`
-  color: var(--green);
-  background-color: transparent;
-  border: 1px solid var(--green);
-  border-radius: var(--border-radius);
-  font-size: var(--fz-xs);
-  font-family: var(--font-mono);
+// The S chamfer (top-left and bottom-right cut), shared by plates, buttons and image frames.
+const chamfer = (cut = 'var(--cut)') => css`
+  clip-path: polygon(
+    ${cut} 0,
+    100% 0,
+    100% calc(100% - ${cut}),
+    calc(100% - ${cut}) 100%,
+    0 100%,
+    0 ${cut}
+  );
+`;
+
+// A 1px chamfered outline drawn as a ring (clip-path clips borders, so the ring is its own shape).
+const chamferRing = (cut = 'var(--cut)', w = '1px') => css`
+  clip-path: polygon(
+    evenodd,
+    ${cut} 0,
+    100% 0,
+    100% calc(100% - ${cut}),
+    calc(100% - ${cut}) 100%,
+    0 100%,
+    0 ${cut},
+    ${cut} 0,
+    calc(${cut} + ${w} * 0.41) ${w},
+    calc(0px + ${w}) calc(${cut} + ${w} * 0.41),
+    calc(0px + ${w}) calc(100% - ${w}),
+    calc(100% - ${cut} - ${w} * 0.41) calc(100% - ${w}),
+    calc(100% - ${w}) calc(100% - ${cut} - ${w} * 0.41),
+    calc(100% - ${w}) ${w},
+    calc(${cut} + ${w} * 0.41) ${w}
+  );
+`;
+
+// Family cold button (.gs-btn--cold) with the bronze hairline: night plate, chamfer, 44px tall.
+const coldButton = css`
+  ${chamfer()};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--lightest-slate);
+  background-color: var(--light-navy);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--bronze-line);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1;
   text-decoration: none;
-  padding: 1.25rem 1.75rem;
-  transition: var(--transition);
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
 
   &:hover,
   &:focus-visible {
     outline: none;
-    box-shadow: 4px 4px 0 0 var(--green);
-    transform: translate(-5px, -5px);
+    color: var(--lightest-slate);
+    background-color: var(--lightest-navy);
+    box-shadow: inset 0 0 0 1px var(--green), inset 0 0 0 2px var(--green-tint);
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--green);
   }
   &:after {
     display: none !important;
   }
+`;
+
+const button = css`
+  ${coldButton};
+  font-size: 0.82rem;
+  padding: 0 1.75rem;
 `;
 
 const mixins = {
@@ -75,9 +126,9 @@ const mixins = {
       width: 0;
       height: 1px;
       position: relative;
-      bottom: 0.37em;
+      bottom: 0.2em;
       background-color: var(--green);
-      opacity: 0.5;
+      opacity: 0.6;
       @media (prefers-reduced-motion: no-preference) {
         transition: var(--transition);
       }
@@ -86,50 +137,38 @@ const mixins = {
 
   button,
 
-  smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
-    border-radius: var(--border-radius);
-    padding: 0.75rem 1rem;
-    font-size: var(--fz-xs);
-    font-family: var(--font-mono);
-    line-height: 1;
-    text-decoration: none;
-    transition: var(--transition);
+  chamfer,
 
-    &:hover,
-    &:focus-visible {
-      outline: none;
-      box-shadow: 3px 3px 0 0 var(--green);
-      transform: translate(-4px, -4px);
-    }
-    &:after {
-      display: none !important;
-    }
+  chamferRing,
+
+  coldButton,
+
+  plate: css`
+    ${chamfer()};
+    background-color: var(--light-navy);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  `,
+
+  diamond: css`
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    transform: rotate(45deg);
+  `,
+
+  smallButton: css`
+    ${coldButton};
+    padding: 0 1rem;
+    font-size: 0.72rem;
   `,
 
   bigButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
-    border-radius: var(--border-radius);
-    padding: 1.25rem 1.75rem;
-    font-size: var(--fz-sm);
-    font-family: var(--font-mono);
-    line-height: 1;
-    text-decoration: none;
-    transition: var(--transition);
-
-    &:hover,
-    &:focus-visible {
-      outline: none;
-      box-shadow: 4px 4px 0 0 var(--green);
-      transform: translate(-5px, -5px);
-    }
-    &:after {
-      display: none !important;
-    }
+    ${coldButton};
+    min-height: 52px;
+    padding: 0 1.75rem;
+    font-size: 0.82rem;
   `,
 
   boxShadow: css`
@@ -152,10 +191,14 @@ const mixins = {
       padding-left: 30px;
       margin-bottom: 10px;
       &:before {
-        content: '▹';
+        content: '';
         position: absolute;
-        left: 0;
-        color: var(--green);
+        left: 4px;
+        top: 0.62em;
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        transform: rotate(45deg);
       }
     }
   `,

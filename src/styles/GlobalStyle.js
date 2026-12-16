@@ -21,13 +21,13 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
+    background-color: rgb(208 138 82 / 0.32);
+    color: var(--white);
   }
 
   /* Provide basic, default focus styles.*/
   :focus {
-    outline: 2px dashed var(--green);
+    outline: 2px solid var(--green);
     outline-offset: 3px;
   }
 
@@ -46,7 +46,7 @@ const GlobalStyle = createGlobalStyle`
     focus.
   */
   :focus-visible {
-    outline: 2px dashed var(--green);
+    outline: 2px solid var(--green);
     outline-offset: 3px;
   }
 
@@ -78,7 +78,7 @@ const GlobalStyle = createGlobalStyle`
     color: var(--slate);
     font-family: var(--font-sans);
     font-size: var(--fz-xl);
-    line-height: 1.3;
+    line-height: 1.65;
 
     @media (max-width: 480px) {
       font-size: var(--fz-lg);
@@ -169,35 +169,47 @@ const GlobalStyle = createGlobalStyle`
     line-height: 1.1;
   }
 
+  h1,
+  h2,
+  h3,
+  .big-heading,
+  .medium-heading {
+    font-family: var(--font-display);
+  }
+
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
   }
 
   .medium-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 60px);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
   }
 
   .numbered-heading {
     display: flex;
     align-items: center;
     position: relative;
-    margin: 10px 0 40px;
+    margin: 10px 0 48px;
     width: 100%;
-    font-size: clamp(26px, 5vw, var(--fz-heading));
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, var(--fz-heading));
+    font-weight: 600;
     white-space: nowrap;
 
     &:before {
       position: relative;
-      bottom: 4px;
+      bottom: 2px;
       counter-increment: section;
       content: '0' counter(section) '.';
-      margin-right: 10px;
+      margin-right: 12px;
       color: var(--green);
       font-family: var(--font-mono);
-      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
-      font-weight: 400;
+      font-size: clamp(var(--fz-sm), 2vw, var(--fz-lg));
+      font-weight: 500;
 
       @media (max-width: 480px) {
         margin-bottom: -3px;
@@ -212,8 +224,8 @@ const GlobalStyle = createGlobalStyle`
       top: -5px;
       width: 300px;
       height: 1px;
-      margin-left: 20px;
-      background-color: var(--lightest-navy);
+      margin-left: 24px;
+      background-color: var(--cold-steel);
 
       @media (max-width: 1080px) {
         width: 200px;
@@ -332,7 +344,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   blockquote {
-    border-left-color: var(--green);
+    border-left-color: var(--bronze-line);
     border-left-style: solid;
     border-left-width: 1px;
     margin-left: 0px;
@@ -346,7 +358,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   hr {
-    background-color: var(--lightest-navy);
+    background-color: var(--hairline);
     height: 1px;
     border-width: 0px;
     border-style: initial;
@@ -389,11 +401,25 @@ const GlobalStyle = createGlobalStyle`
     color: var(--green);
   }
 
+  /* the studio's mark in the nav lockup: the family stamp chip at 42px */
+  .gs-stamp.uber-plate {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
   .overline {
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-md);
-    font-weight: 400;
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   .subtitle {

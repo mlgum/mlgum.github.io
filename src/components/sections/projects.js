@@ -13,7 +13,7 @@ const StyledProjectsSection = styled.section`
   align-items: center;
 
   h2 {
-    font-size: clamp(24px, 5vw, var(--fz-heading));
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
   }
 
   .archive-link {
@@ -63,17 +63,21 @@ const StyledProject = styled.li`
   }
 
   .project-inner {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.plate};
     ${({ theme }) => theme.mixins.flexBetween};
     flex-direction: column;
     align-items: flex-start;
     position: relative;
     height: 100%;
     padding: 2rem 1.75rem;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    transition: var(--transition);
+    transition: transform 0.25s var(--glide), background-color 0.2s, box-shadow 0.2s;
     overflow: auto;
+  }
+
+  &:hover .project-inner,
+  &:focus-within .project-inner {
+    background-color: var(--lightest-navy);
+    box-shadow: inset 0 0 0 1px var(--bronze-line);
   }
 
   .project-top {
@@ -81,11 +85,7 @@ const StyledProject = styled.li`
     margin-bottom: 35px;
 
     .folder {
-      color: var(--green);
-      svg {
-        width: 40px;
-        height: 40px;
-      }
+      display: flex;
     }
 
     .project-links {
@@ -115,9 +115,10 @@ const StyledProject = styled.li`
   }
 
   .project-title {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     color: var(--lightest-slate);
-    font-size: var(--fz-xxl);
+    font-size: 1.12rem;
+    line-height: 1.3;
 
     a {
       position: static;
@@ -137,7 +138,8 @@ const StyledProject = styled.li`
 
   .project-description {
     color: var(--light-slate);
-    font-size: 17px;
+    font-size: 0.94rem;
+    line-height: 1.6;
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
@@ -154,8 +156,9 @@ const StyledProject = styled.li`
     list-style: none;
 
     li {
+      color: var(--light-slate);
       font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
+      font-size: 0.7rem;
       line-height: 1.75;
 
       &:not(:last-of-type) {
@@ -164,6 +167,19 @@ const StyledProject = styled.li`
     }
   }
 `;
+
+// Two-letter stamp code from a project title ("Debate Agent: ..." -> "DA").
+const stampOf = title => {
+  const words = title
+    .split(':')[0]
+    .replace(/[^A-Za-z0-9 ]+/g, ' ')
+    .split(/\s+/)
+    .filter(w => w && !/^(and|of|by|the|for|a)$/i.test(w));
+  return words
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join('');
+};
 
 const Projects = () => {
   const data = useStaticQuery(graphql`
@@ -219,8 +235,8 @@ const Projects = () => {
       <div className="project-inner">
         <header>
           <div className="project-top">
-            <div className="folder">
-              <Icon name="Folder" />
+            <div className="folder" aria-hidden="true">
+              <span className="gs-stamp">{stampOf(title)}</span>
             </div>
             <div className="project-links">
               {github && (

@@ -19,7 +19,7 @@ const StyledSocialList = styled.ul`
     width: 1px;
     height: 90px;
     margin: 0 auto;
-    background-color: var(--light-slate);
+    background-color: var(--cold-steel);
   }
 
   li {
@@ -32,6 +32,7 @@ const StyledSocialList = styled.ul`
 
       &:hover,
       &:focus {
+        color: var(--green);
         transform: translateY(-3px);
       }
 

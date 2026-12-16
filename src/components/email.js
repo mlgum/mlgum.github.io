@@ -16,7 +16,7 @@ const StyledLinkWrapper = styled.div`
     width: 1px;
     height: 90px;
     margin: 0 auto;
-    background-color: var(--light-slate);
+    background-color: var(--cold-steel);
   }
 
   a {
@@ -30,6 +30,7 @@ const StyledLinkWrapper = styled.div`
 
     &:hover,
     &:focus {
+      color: var(--green);
       transform: translateY(-3px);
     }
   }

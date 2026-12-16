@@ -20,7 +20,11 @@ const Layout = ({ children, location }) => {
     if (allLinks.length > 0) {
       allLinks.forEach(link => {
         if (link.host !== window.location.host) {
-          link.setAttribute('rel', 'noopener noreferrer');
+          // keep existing rel tokens (rel="me" on the family links), add noopener noreferrer
+          const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+          rel.add('noopener');
+          rel.add('noreferrer');
+          link.setAttribute('rel', [...rel].join(' '));
           link.setAttribute('target', '_blank');
         }
       });

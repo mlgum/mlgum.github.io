@@ -15,6 +15,7 @@ const StyledJobsSection = styled.section`
 
     @media (max-width: 600px) {
       display: block;
+      --tab-width: 150px;
     }
 
     // Prevent container from jumping
@@ -67,7 +68,7 @@ const StyledTabButton = styled.button`
   width: 100%;
   height: var(--tab-height);
   padding: 0 20px 2px;
-  border-left: 2px solid var(--lightest-navy);
+  border-left: 2px solid var(--cold-steel);
   background-color: transparent;
   color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--slate)')};
   font-family: var(--font-mono);
@@ -80,13 +81,20 @@ const StyledTabButton = styled.button`
   }
   @media (max-width: 600px) {
     ${({ theme }) => theme.mixins.flexCenter};
+    flex-shrink: 0;
     width: var(--tab-width);
     padding: 0 15px;
     border-left: 0;
-    border-bottom: 2px solid var(--lightest-navy);
+    border-bottom: 2px solid var(--cold-steel);
     text-align: center;
     overflow: hidden;
-    text-overflow: ellipsis;
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
   }
 
   &:hover,
@@ -139,9 +147,9 @@ const StyledTabPanel = styled.div`
   }
 
   h3 {
-    margin-bottom: 2px;
-    font-size: var(--fz-xxl);
-    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 1.12rem;
+    font-weight: 600;
     line-height: 1.3;
 
     .company {
@@ -150,10 +158,18 @@ const StyledTabPanel = styled.div`
   }
 
   .range {
-    margin-bottom: 25px;
-    color: var(--light-slate);
+    margin-bottom: 24px;
+    color: var(--slate);
     font-family: var(--font-mono);
-    font-size: var(--fz-xs);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  ul li {
+    font-size: var(--fz-lg);
+    line-height: 1.6;
   }
 `;
 

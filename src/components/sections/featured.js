@@ -119,13 +119,15 @@ const StyledProject = styled.li`
     margin: 10px 0;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    font-weight: 400;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .project-title {
     color: var(--lightest-slate);
-    font-size: clamp(24px, 5vw, 28px);
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.75rem);
 
     @media (min-width: 768px) {
       margin: 0 0 20px;
@@ -152,14 +154,13 @@ const StyledProject = styled.li`
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.plate};
     position: relative;
     z-index: 2;
-    padding: 25px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
+    padding: 24px;
     color: var(--light-slate);
     font-size: var(--fz-lg);
+    line-height: 1.6;
 
     @media (max-width: 768px) {
       padding: 20px 0;
@@ -194,7 +195,7 @@ const StyledProject = styled.li`
       margin: 0 20px 5px 0;
       color: var(--light-slate);
       font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+      font-size: 0.7rem;
       white-space: nowrap;
     }
 
@@ -241,7 +242,7 @@ const StyledProject = styled.li`
   }
 
   .project-image {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.chamfer()};
     grid-column: 6 / -1;
     grid-row: 1 / -1;
     position: relative;
@@ -253,11 +254,11 @@ const StyledProject = styled.li`
       opacity: 0.25;
     }
 
+    /* bronze duotone: grayscale image multiplied onto bronze, lifted by a night screen */
     a {
       width: 100%;
       height: 100%;
       background-color: var(--green);
-      border-radius: var(--border-radius);
       vertical-align: middle;
 
       &:hover,
@@ -289,9 +290,8 @@ const StyledProject = styled.li`
     }
 
     .img {
-      border-radius: var(--border-radius);
       mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
+      filter: grayscale(100%) contrast(1.05) brightness(90%);
 
       @media (max-width: 768px) {
         object-fit: cover;

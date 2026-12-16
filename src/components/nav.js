@@ -7,7 +7,9 @@ import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
-import { IconLogo, IconHex } from '@components/icons';
+import { IconLogo } from '@components/icons';
+import IconGlyph from '@components/icons/glyph';
+import { CHAPTER } from '../data/family';
 
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
@@ -17,7 +19,7 @@ const StyledHeader = styled.header`
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background-color: rgba(10, 25, 47, 0.85);
+  background-color: rgb(20 23 32 / 0.88);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -38,8 +40,8 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        background-color: rgb(20 23 32 / 0.88);
+        box-shadow: 0 10px 30px -10px var(--navy-shadow), inset 0 -1px 0 var(--hairline);
       `};
 
     ${props =>
@@ -65,46 +67,27 @@ const StyledNav = styled.nav`
   .logo {
     ${({ theme }) => theme.mixins.flexCenter};
 
-    a {
+    .gs-lockup {
+      gap: 14px;
+    }
+
+    .gs-lockup__name {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--green);
-      width: 42px;
-      height: 42px;
-      position: relative;
-      z-index: 1;
+    }
 
-      .hex-container {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        @media (prefers-reduced-motion: no-preference) {
-          transition: var(--transition);
-        }
+    /* beside the full numbered nav (1081-1280px) keep only "CH. I" */
+    @media (min-width: 1081px) and (max-width: 1280px) {
+      .gs-chmark__t {
+        display: none;
       }
+    }
 
-      .logo-container {
-        position: relative;
-        z-index: 1;
-        svg {
-          fill: none;
-          user-select: none;
-          @media (prefers-reduced-motion: no-preference) {
-            transition: var(--transition);
-          }
-          polygon {
-            fill: var(--navy);
-          }
-        }
-      }
-
-      &:hover,
-      &:focus {
-        outline: 0;
-        transform: translate(-4px, -4px);
-        .hex-container {
-          transform: translate(4px, 3px);
-        }
-      }
+    .gs-lockup__name:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
     }
   }
 `;
@@ -113,7 +96,7 @@ const StyledLinks = styled.div`
   display: flex;
   align-items: center;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1080px) {
     display: none;
   }
 
@@ -134,9 +117,10 @@ const StyledLinks = styled.div`
 
         &:before {
           content: '0' counter(item) '.';
-          margin-right: 5px;
+          margin-right: 6px;
           color: var(--green);
           font-size: var(--fz-xxs);
+          font-weight: 500;
           text-align: right;
         }
       }
@@ -145,8 +129,7 @@ const StyledLinks = styled.div`
 
   .resume-button {
     ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
-    font-size: var(--fz-xs);
+    margin-left: 16px;
   }
 `;
 
@@ -181,27 +164,32 @@ const Nav = ({ isHome }) => {
   const fadeClass = isHome ? 'fade' : '';
   const fadeDownClass = isHome ? 'fadedown' : '';
 
+  const Plate = <IconLogo />;
+
   const Logo = (
     <div className="logo" tabIndex="-1">
-      {isHome ? (
-        <a href="/" aria-label="home">
-          <div className="hex-container">
-            <IconHex />
-          </div>
-          <div className="logo-container">
-            <IconLogo />
-          </div>
+      <div className="gs-lockup">
+        <a
+          className="gs-lockup__s"
+          href="https://glyphsmith.dev/"
+          rel="me"
+          aria-label="Glyphsmith: the hub and the last chapter">
+          <IconGlyph />
         </a>
-      ) : (
-        <Link to="/" aria-label="home">
-          <div className="hex-container">
-            <IconHex />
-          </div>
-          <div className="logo-container">
-            <IconLogo />
-          </div>
-        </Link>
-      )}
+        {isHome ? (
+          <a className="gs-lockup__name" href="/" aria-label="home">
+            {Plate}
+          </a>
+        ) : (
+          <Link className="gs-lockup__name" to="/" aria-label="home">
+            {Plate}
+          </Link>
+        )}
+        <span className="gs-chmark">
+          <b>Ch. {CHAPTER.numeral}</b>
+          <span className="gs-chmark__t"> · {CHAPTER.chapterTitle}</span>
+        </span>
+      </div>
     </div>
   );
 

@@ -3,48 +3,54 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
+import { CHAPTER } from '../../data/family';
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
-  height: 100vh;
-  padding: 0;
-
-  @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
-    height: auto;
-    padding-top: var(--nav-height);
-  }
+  height: auto;
+  padding: var(--nav-height) 0 48px;
 
   h1 {
-    margin: 0 0 30px 4px;
+    margin: 0 0 16px 2px;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
-    font-weight: 400;
-
-    @media (max-width: 480px) {
-      margin: 0 0 20px 2px;
-    }
+    font-weight: 500;
   }
+
+  /* Chapter I opening line (N.2): under "Hi, i am", above the name */
+  .gs-opening {
+    margin: 0 0 24px 2px;
+    max-width: 34em;
+    font-size: 1rem;
+  }
+  .gs-opening__mark b {
+    font-weight: 500;
+    color: var(--green);
+  }
+
   h2.big-heading {
-    font-size: clamp(40px, 8vw, 80px); 
+    font-size: clamp(2.6rem, 1.2rem + 4.6vw, 4.4rem);
+    letter-spacing: -0.01em;
   }
   h3 {
-    margin-top: 5px;
+    margin-top: 8px;
     color: var(--slate);
-    line-height: 0.9;
+    font-size: clamp(2rem, 1rem + 3.4vw, 3.4rem);
+    line-height: 1;
   }
 
   p {
-    margin: 20px 0 0;
+    margin: 24px 0 0;
     max-width: 540px;
   }
 
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+    margin-top: 48px;
   }
 `;
 
@@ -61,7 +67,17 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
-  const one = <h1>Hi, i am</h1>;
+  const one = (
+    <>
+      <h1>Hi, i am</h1>
+      <p className="gs-opening">
+        <span className="gs-opening__mark">
+          <b>Chapter {CHAPTER.numeral}</b> · {CHAPTER.chapterTitle}
+        </span>
+        {CHAPTER.opening}
+      </p>
+    </>
+  );
   const two = <h2 className="big-heading">Ann Naser Nabil</h2>;
   const three = <h3 className="big-heading">AI & ML Engineer</h3>;
   const four = (
@@ -84,11 +100,7 @@ const Hero = () => {
     </>
   );
   const five = (
-    <a
-      className="email-link"
-      href="https://bit.ly/m/Ubermensch"
-      target="_blank"
-      rel="noreferrer">
+    <a className="email-link" href="https://bit.ly/m/Ubermensch" target="_blank" rel="noreferrer">
       Check out my pages!
     </a>
   );

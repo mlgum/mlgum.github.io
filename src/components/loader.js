@@ -31,6 +31,8 @@ const StyledLoader = styled.div`
       user-select: none;
       #B {
         opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
       }
     }
   }
@@ -39,6 +41,7 @@ const StyledLoader = styled.div`
 const Loader = ({ finishLoading }) => {
   const [isMounted, setIsMounted] = useState(false);
 
+  // Plate outline draws, the letter strikes (1.3 -> 1), then the loader lifts: about 1.35s in all.
   const animate = () => {
     const loader = anime.timeline({
       complete: () => finishLoading(),
@@ -47,28 +50,29 @@ const Loader = ({ finishLoading }) => {
     loader
       .add({
         targets: '#logo path',
-        delay: 300,
-        duration: 1500,
+        delay: 100,
+        duration: 700,
         easing: 'easeInOutQuart',
         strokeDashoffset: [anime.setDashoffset, 0],
       })
       .add({
         targets: '#logo #B',
-        duration: 700,
-        easing: 'easeInOutQuart',
-        opacity: 1,
+        duration: 260,
+        easing: 'cubicBezier(.2, .9, .25, 1.3)',
+        opacity: [0, 1],
+        scale: [1.3, 1],
       })
       .add({
         targets: '#logo',
-        delay: 500,
-        duration: 300,
+        delay: 150,
+        duration: 200,
         easing: 'easeInOutQuart',
         opacity: 0,
-        scale: 0.1,
+        scale: 0.9,
       })
       .add({
         targets: '.loader',
-        duration: 200,
+        duration: 150,
         easing: 'easeInOutQuart',
         opacity: 0,
         zIndex: -1,
@@ -76,6 +80,11 @@ const Loader = ({ finishLoading }) => {
   };
 
   useEffect(() => {
+    // Reduced motion: no loader at all (6.7)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishLoading();
+      return;
+    }
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);

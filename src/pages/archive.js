@@ -26,7 +26,19 @@ const StyledTableContainer = styled.div`
       }
     }
 
+    thead th {
+      color: var(--slate);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--cold-steel);
+    }
+
     tbody tr {
+      border-bottom: 1px solid var(--hairline);
+
       &:hover,
       &:focus {
         background-color: var(--light-navy);
@@ -75,6 +87,7 @@ const StyledTableContainer = styled.div`
     td {
       &.year {
         padding-right: 20px;
+        font-size: var(--fz-sm);
 
         @media (max-width: 768px) {
           padding-right: 10px;
@@ -83,16 +96,18 @@ const StyledTableContainer = styled.div`
       }
 
       &.title {
-        padding-top: 15px;
+        padding-top: 14px;
+        padding-bottom: 14px;
         padding-right: 20px;
         color: var(--lightest-slate);
-        font-size: var(--fz-xl);
+        font-family: var(--font-display);
+        font-size: 1.05rem;
         font-weight: 600;
-        line-height: 1.25;
+        line-height: 1.3;
       }
 
       &.company {
-        font-size: var(--fz-lg);
+        font-size: var(--fz-md);
         white-space: nowrap;
       }
 
@@ -118,10 +133,18 @@ const StyledTableContainer = styled.div`
           a {
             ${({ theme }) => theme.mixins.flexCenter};
             flex-shrink: 0;
+            min-width: 44px;
+            min-height: 44px;
+            color: var(--green);
+
+            &:hover,
+            &:focus-visible {
+              color: var(--lightest-slate);
+            }
           }
 
           a + a {
-            margin-left: 10px;
+            margin-left: 4px;
           }
         }
       }

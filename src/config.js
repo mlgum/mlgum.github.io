@@ -46,24 +46,23 @@ module.exports = {
       url: '/#contact',
     },
     {
-      name:'Blog',
-      url:'http://ubermensch.is-a.dev/blog/'
+      name: 'Blog',
+      url: 'http://ubermensch.is-a.dev/blog/',
     },
     {
       name: 'Glyphsmith',
       url: 'https://glyphsmith.dev/',
     },
-     {
+    {
       name: 'Find Me On',
       url: 'https://bit.ly/m/Ubermensch',
     },
   ],
 
-  
   colors: {
-    green: '#64ffda',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
+    green: '#D08A52',
+    navy: '#141720',
+    darkNavy: '#0E1016',
   },
 
   srConfig: (delay = 200, viewFactor = 0.25) => ({
