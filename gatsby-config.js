@@ -1,11 +1,15 @@
 const config = require('./src/config');
 
+// ubermensch.is-a.dev is canonical; ubermensch.is-cool.dev mirrors it.
+const CANONICAL_URL = 'https://ubermensch.is-a.dev';
+
 module.exports = {
   siteMetadata: {
     title: 'Ann Naser Nabil',
     description:
       'Researcher and AI systems builder in Dhaka. Writing, projects, and where it started: bylines in five national newspapers since 16.',
     siteUrl: 'https://ubermensch.is-a.dev', // No trailing slash allowed!
+    canonicalUrl: CANONICAL_URL,
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@ann_naser',
   },
@@ -15,8 +19,22 @@ module.exports = {
     `gatsby-plugin-image`,
     `gatsby-plugin-sharp`,
     `gatsby-transformer-sharp`,
-    `gatsby-plugin-sitemap`,
-    `gatsby-plugin-robots-txt`,
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        output: '/',
+        resolveSiteUrl: () => CANONICAL_URL,
+        serialize: ({ path }) => ({ url: path.endsWith('/') ? path : `${path}/` }),
+      },
+    },
+    {
+      resolve: `gatsby-plugin-robots-txt`,
+      options: {
+        host: CANONICAL_URL,
+        sitemap: `${CANONICAL_URL}/sitemap-index.xml`,
+        policy: [{ userAgent: '*', allow: '/' }],
+      },
+    },
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
