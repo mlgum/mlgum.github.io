@@ -3,6 +3,10 @@ module.exports = {
 
   socialMedia: [
     {
+      name: 'Glyphsmith',
+      url: 'https://glyphsmith.dev/',
+    },
+    {
       name: 'GitHub',
       url: 'https://github.com/AnnNaserNabil',
     },
