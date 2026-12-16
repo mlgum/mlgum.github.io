@@ -1,7 +1,7 @@
 ---
 date: '2023-03-05'
 title: 'Exploratory Data Analysis (EDA) Projects on 10 Datasets'
-github: 'https://github.com/AnnNaserNabil/eda-projects'
+github: 'https://github.com/nabil0x/EDA_Projects'
 external: ''
 tech:
   - Python

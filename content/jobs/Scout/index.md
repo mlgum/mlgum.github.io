@@ -2,9 +2,8 @@
 date: '2023-02-01'
 title: 'Data Science Intern'
 company: 'Somikoron AI'
-location: 'Dhaka, Bangladesh'
-range: 'January – June 2024'
-url: 'https://somikoron.com/'
+location: 'Remote (NY, USA)'
+range: 'January – July 2024'
 ---
 
 - Contributed to a Natural Language Processing (NLP) project aimed at aggregating and analyzing Bangladeshi news content

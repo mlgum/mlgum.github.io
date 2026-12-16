@@ -2,8 +2,8 @@
 date: '1'
 title: 'AutoML Bench'
 cover: './automl.jpeg'
-github: 'https://github.com/AnnNaserNabil/automlbench'
-external: 'https://nabil.is-a.dev/posts/automlbench/'
+github: 'https://github.com/nabil0x/automlbench'
+external: 'https://pypi.org/project/automlbench/'
 tech:
   - Python
   - Scikit-learn

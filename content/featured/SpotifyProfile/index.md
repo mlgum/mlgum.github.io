@@ -2,7 +2,7 @@
 date: '1'
 title: 'Dr_Broke – An Emotionally Intelligent Healing Agent '
 cover: './drb.png'
-github: 'https://github.com/AnnNaserNabil/Dr_Broke'
+github: 'https://github.com/nabil0x/Dr_Broke'
 external: 'https://dr-broke.streamlit.app/'
 tech:
   - Streamlit

@@ -1,7 +1,7 @@
 ---
 date: '2023-07-30'
 title: 'Disease Prediction and Drug Recommendation System'
-github: 'https://github.com/AnnNaserNabil/disease-prediction-system'
+github: 'https://github.com/nabil0x/Ai-Powered-Disease-Prediction-with-drug-recommendation'
 external: ''
 tech:
   - Python

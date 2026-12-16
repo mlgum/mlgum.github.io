@@ -1,8 +1,8 @@
 ---
 date: '2023-09-20'
 title: 'TidyFlow and FireViz: Data Preprocessing and Visualization Libraries'
-github: 'https://github.com/AnnNaserNabil/tidyflow'
-external: ''
+github: 'https://github.com/nabil0x/TidyFlow'
+external: 'https://pypi.org/project/tidyflow/'
 tech:
   - Python
   - Data Science
