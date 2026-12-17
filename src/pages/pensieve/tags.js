@@ -2,9 +2,8 @@ import React from 'react';
 import { Link, graphql } from 'gatsby';
 import kebabCase from 'lodash/kebabCase';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
-import { Layout } from '@components';
+import { Layout, PageMeta } from '@components';
 
 const StyledTagsContainer = styled.main`
   max-width: 1000px;
@@ -38,7 +37,14 @@ const TagsPage = ({
   location,
 }) => (
   <Layout location={location}>
-    <Helmet title="Tags" />
+    <PageMeta
+      title="Tags"
+      description="Every tag in Ann Naser Nabil's pensieve, a collection of short technical notes, with how many notes carry each one."
+      trail={[
+        { name: 'Pensieve', path: '/pensieve/' },
+        { name: 'Tags', path: '/pensieve/tags/' },
+      ]}
+    />
 
     <StyledTagsContainer>
       <span className="breadcrumb">

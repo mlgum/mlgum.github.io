@@ -1,0 +1,45 @@
+# Ann Naser Nabil · The newsroom
+
+> ubermensch.is-a.dev is Chapter I, "The newsroom", of Ann Naser Nabil's family of sites: writing and projects. This is where it started: writing. Ann Naser Nabil has had bylines in five national newspapers since the age of 16. The site collects that journalism and writing, the experience behind it, and early AI and data projects. The hub of the family is Glyphsmith (https://glyphsmith.dev/).
+
+Ann Naser Nabil is a researcher and AI systems builder based in Dhaka, Bangladesh, and a data scientist by training and a writer by passion. Ann Naser Nabil is completing an MSc in Economics at Jahangirnagar University, is lead technical architect at Doshomik IELTS, an AI engineer at B2G Soft, Research Operation Lead at ResearchDen (Bangla NLP) and Lead Researcher at LILA Lab. Today the research and engineering live at Glyphsmith (https://glyphsmith.dev/), Ann Naser Nabil's independent practice. Contact: ann.n.nabil@gmail.com.
+
+This site is also served at https://ubermensch.is-cool.dev/, a mirror; the canonical address is https://ubermensch.is-a.dev/.
+
+## Writing and experience
+- Creative Writer, Prothom Alo (2014 – present): feature stories, satire, youth content and human-interest narratives across multiple sections; articles, columns and opinion pieces under various bylines. https://www.prothomalo.com/
+- Satirical Writer & Contributor, Earki (2018 – present): satire that blends humour, social critique and political commentary; fake news, parody interviews, fictional dialogues. https://www.earki.com/ann-naser-nabil
+- Community Director, AI & ML Professional Community, Bangladesh (2025 – present): educational posts, event updates and accessible Bangla content on AI and ML. https://www.linkedin.com/groups/14270358/
+- Independent Developer, GitHub / self-initiated projects (2022 – present): open-source data science tools, web applications and Bengali-localized software. https://github.com/nabil0x
+- Data Science Intern, Somikoron AI (January – July 2024, remote): an NLP project aggregating and analysing Bangladeshi news content.
+
+## Featured projects
+- [AutoML Bench](https://pypi.org/project/automlbench/): A lightweight, extensible benchmarking suite for comparing popular AutoML frameworks on real-world datasets. Built with Python, scikit-learn, pandas, Jupyter Notebook, Streamlit. Code: https://github.com/nabil0x/automlbench
+- [Dr_Broke](https://dr-broke.streamlit.app/): An emotionally intelligent healing agent for Bengali speakers, an ensemble of four AI personas that support users through heartbreak, grief and emotional recovery. Built with Streamlit, OpenAI API, LangChain, Python, Bengali NLP. Code: https://github.com/nabil0x/Dr_Broke
+- [Vinch Gogh](https://vinch-gogh.streamlit.app/): A Bengali AI storytelling companion (ভিঞ্চ গখ) that creates sci-fi and fantasy tales for teenage readers, entirely in Bengali, with multiple specialised AI agents. Built with Streamlit, Google Gemini API, Python, agno.agent, Bengali NLP.
+
+## Pages
+- [Home](https://ubermensch.is-a.dev/): About, experience, featured projects and contact
+- [Writing](https://ubermensch.is-a.dev/blog/): Where the writing lives: the blog, Prothom Alo and Earki
+- [Archive](https://ubermensch.is-a.dev/archive/): A big list of things I've worked on
+- [Pensieve](https://ubermensch.is-a.dev/pensieve/): A collection of short technical notes
+- [Résumé](https://ann-naser-nabil.github.io/cv/cv.pdf): CV (PDF)
+
+## The Glyphsmith family
+- [Chapter I · The newsroom](https://ubermensch.is-a.dev/): Writing and projects (this site)
+- [Chapter II · The economics](https://ann-naser-nabil.github.io/): Academic site
+- [Chapter III · The research](https://ann.iam.bd/): NLP research desktop
+- [Chapter IV · The automation](https://nabil.ami.bd/): Automation portfolio
+- [Chapter V · The engineering](https://nabil.dev.bd/): Engineering notebook
+- [Chapter VI · The journal](https://nabil.iam.bd/): Blog
+- [Chapter VII · The forge](https://glyphsmith.dev/): Glyphsmith, the research and engineering practice; the hub. Its own summary: https://glyphsmith.dev/llms.txt
+
+## Elsewhere
+- https://glyphsmith.dev/
+- https://github.com/nabil0x
+- https://www.linkedin.com/in/ann-naser-nabil
+- https://scholar.google.com/citations?user=QtwobpUAAAAJ
+- https://orcid.org/0009-0006-3561-045X
+- https://x.com/ann_naser
+- https://huggingface.co/AnnNaserNabil
+- https://ann-naser.medium.com/

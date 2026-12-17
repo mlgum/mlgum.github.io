@@ -2,9 +2,8 @@ import React from 'react';
 import { graphql, Link } from 'gatsby';
 import kebabCase from 'lodash/kebabCase';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
-import { Layout } from '@components';
+import { Layout, PageMeta } from '@components';
 
 const StyledPostContainer = styled.main`
   max-width: 1000px;
@@ -24,6 +23,10 @@ const StyledPostContent = styled.div`
   h5,
   h6 {
     margin: 2em 0 1em;
+  }
+
+  h2.md-h1 {
+    font-size: 2em;
   }
 
   p {
@@ -52,11 +55,20 @@ const StyledPostContent = styled.div`
 
 const PostTemplate = ({ data, location }) => {
   const { frontmatter, html } = data.markdownRemark;
-  const { title, date, tags } = frontmatter;
+  const { title, description, date, tags, slug } = frontmatter;
+  // one h1 per page: Markdown '# ' headings render as h2s that keep the h1 size
+  const body = html.replace(/<h1>/g, '<h2 class="md-h1">').replace(/<\/h1>/g, '</h2>');
 
   return (
     <Layout location={location}>
-      <Helmet title={title} />
+      <PageMeta
+        title={title}
+        description={`${description}. A note from the pensieve of Ann Naser Nabil.`}
+        trail={[
+          { name: 'Pensieve', path: '/pensieve/' },
+          { name: title, path: slug },
+        ]}
+      />
 
       <StyledPostContainer>
         <span className="breadcrumb">
@@ -85,7 +97,7 @@ const PostTemplate = ({ data, location }) => {
           </p>
         </StyledPostHeader>
 
-        <StyledPostContent dangerouslySetInnerHTML={{ __html: html }} />
+        <StyledPostContent dangerouslySetInnerHTML={{ __html: body }} />
       </StyledPostContainer>
     </Layout>
   );

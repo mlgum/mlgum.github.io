@@ -1,11 +1,10 @@
 import React, { useRef, useEffect } from 'react';
 import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
-import { Layout } from '@components';
+import { Layout, PageMeta } from '@components';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -171,7 +170,11 @@ const ArchivePage = ({ location, data }) => {
 
   return (
     <Layout location={location}>
-      <Helmet title="Archive" />
+      <PageMeta
+        title="Archive"
+        description="A big list of things Ann Naser Nabil has worked on: every project by year, where it was made, what it was built with, and links."
+        trail={[{ name: 'Archive', path: '/archive/' }]}
+      />
 
       <main>
         <header ref={revealTitle}>

@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
-import { Layout } from '@components';
+import { Layout, PageMeta } from '@components';
 
 // /blog/ (spec 6.5): the nav's "05. Blog" target. Only the owner's own words and URLs already on the site.
 const PLACES = [
@@ -85,7 +84,11 @@ const StyledWriting = styled.div`
 
 const BlogPage = ({ location }) => (
   <Layout location={location}>
-    <Helmet title="Writing" />
+    <PageMeta
+      title="Writing"
+      description="Where Ann Naser Nabil's writing lives: the blog at nabil.iam.bd, creative writing for Prothom Alo and satire for Earki."
+      trail={[{ name: 'Writing', path: '/blog/' }]}
+    />
 
     <main>
       <StyledWriting>

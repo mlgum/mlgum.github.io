@@ -2,9 +2,8 @@ import React from 'react';
 import { graphql, Link } from 'gatsby';
 import kebabCase from 'lodash/kebabCase';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
-import { Layout } from '@components';
+import { Layout, PageMeta } from '@components';
 import { IconBookmark } from '@components/icons';
 
 const StyledMainContainer = styled.main`
@@ -147,7 +146,11 @@ const PensievePage = ({ location, data }) => {
 
   return (
     <Layout location={location}>
-      <Helmet title="Pensieve" />
+      <PageMeta
+        title="Pensieve"
+        description="Pensieve, a collection of memories: Ann Naser Nabil's short technical notes on accessibility, CSS, theming, Docker and WordPress."
+        trail={[{ name: 'Pensieve', path: '/pensieve/' }]}
+      />
 
       <StyledMainContainer>
         <header>

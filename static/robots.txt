@@ -1,0 +1,8 @@
+# Ann Naser Nabil · The newsroom: Chapter I of the Glyphsmith family (https://glyphsmith.dev/)
+# A plain-text summary of this site for AI assistants: https://ubermensch.is-a.dev/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ubermensch.is-a.dev/sitemap-index.xml
+Host: https://ubermensch.is-a.dev

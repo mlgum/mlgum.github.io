@@ -10,7 +10,7 @@ module.exports = {
       'Researcher and AI systems builder in Dhaka. Writing, projects, and where it started: bylines in five national newspapers since 16.',
     siteUrl: 'https://ubermensch.is-a.dev', // No trailing slash allowed!
     canonicalUrl: CANONICAL_URL,
-    image: '/og.png', // Path to your image you placed in the 'static' folder
+    image: '/og-newsroom.png', // 1200x630 engraved plate: Chapter I, the newsroom
     twitterUsername: '@ann_naser',
   },
   plugins: [
@@ -27,14 +27,8 @@ module.exports = {
         serialize: ({ path }) => ({ url: path.endsWith('/') ? path : `${path}/` }),
       },
     },
-    {
-      resolve: `gatsby-plugin-robots-txt`,
-      options: {
-        host: CANONICAL_URL,
-        sitemap: `${CANONICAL_URL}/sitemap-index.xml`,
-        policy: [{ userAgent: '*', allow: '/' }],
-      },
-    },
+    // robots.txt is a static file now (static/robots.txt): the plugin can't write the comment
+    // that points crawlers and AI assistants at llms.txt.
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
