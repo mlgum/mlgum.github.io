@@ -13,8 +13,10 @@ const StyledHeroSection = styled.section`
   height: auto;
   padding: var(--nav-height) 0 48px;
 
-  h1 {
+  /* the greeting looks like the old h1; the name is the page's one h1 */
+  .hero-hi {
     margin: 0 0 16px 2px;
+    line-height: 1.1;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
@@ -32,7 +34,7 @@ const StyledHeroSection = styled.section`
     color: var(--green);
   }
 
-  h2.big-heading {
+  h1.big-heading {
     font-size: clamp(2.6rem, 1.2rem + 4.6vw, 4.4rem);
     letter-spacing: -0.01em;
   }
@@ -69,7 +71,7 @@ const Hero = () => {
 
   const one = (
     <>
-      <h1>Hi, i am</h1>
+      <div className="hero-hi">Hi, i am</div>
       <p className="gs-opening">
         <span className="gs-opening__mark">
           <b>Chapter {CHAPTER.numeral}</b> · {CHAPTER.chapterTitle}
@@ -78,7 +80,7 @@ const Hero = () => {
       </p>
     </>
   );
-  const two = <h2 className="big-heading">Ann Naser Nabil</h2>;
+  const two = <h1 className="big-heading">Ann Naser Nabil</h1>;
   const three = <h3 className="big-heading">Researcher and AI systems builder</h3>;
   const four = (
     <>

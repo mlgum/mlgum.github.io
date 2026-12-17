@@ -1,18 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { Helmet } from 'react-helmet';
 import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
+import { IntroContext } from '@hooks';
 import { GlobalStyle, theme } from '@styles';
 
 const StyledContent = styled.div`
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
+  /* behind the intro loader: present in the HTML, held out of sight until the loader lifts */
+  &.is-intro {
+    visibility: hidden;
+  }
 `;
+
+// Without JavaScript the loader never lifts: show the page instead.
+const NO_SCRIPT_CSS =
+  '.loader{display:none!important}.is-intro{visibility:visible!important}body.hidden{overflow:auto!important}';
 
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
+  const intro = isLoading && isHome;
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -62,10 +74,21 @@ const Layout = ({ children, location }) => {
             Skip to Content
           </a>
 
-          {isLoading && isHome ? (
-            <Loader finishLoading={() => setIsLoading(false)} />
-          ) : (
-            <StyledContent>
+          {/* The page is rendered under the intro loader too, so the server HTML carries all of it.
+              When the loader finishes, the content remounts (new key) and plays its entrance. */}
+          {intro && (
+            <>
+              <Helmet>
+                <noscript>{`<style>${NO_SCRIPT_CSS}</style>`}</noscript>
+              </Helmet>
+              <Loader finishLoading={() => setIsLoading(false)} />
+            </>
+          )}
+
+          <IntroContext.Provider value={intro}>
+            <StyledContent
+              key={intro ? 'intro' : 'page'}
+              className={intro ? 'is-intro' : undefined}>
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
               <Email isHome={isHome} />
@@ -75,7 +98,7 @@ const Layout = ({ children, location }) => {
                 <Footer />
               </div>
             </StyledContent>
-          )}
+          </IntroContext.Provider>
         </ThemeProvider>
       </div>
     </>

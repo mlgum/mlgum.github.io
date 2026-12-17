@@ -2,7 +2,8 @@
  * https://www.joshwcomeau.com/snippets/react-hooks/use-prefers-reduced-motion/
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import IntroContext from './introContext';
 const QUERY = '(prefers-reduced-motion: no-preference)';
 const isRenderingOnServer = typeof window === 'undefined';
 
@@ -13,6 +14,8 @@ const getInitialState = () =>
   // occur.
   isRenderingOnServer ? true : !window.matchMedia(QUERY).matches;
 function usePrefersReducedMotion() {
+  // Behind the intro loader everything renders as if motion were reduced: static and complete.
+  const intro = useContext(IntroContext);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(getInitialState);
   useEffect(() => {
     const mediaQueryList = window.matchMedia(QUERY);
@@ -24,7 +27,7 @@ function usePrefersReducedMotion() {
       mediaQueryList.removeListener(listener);
     };
   }, []);
-  return prefersReducedMotion;
+  return intro || prefersReducedMotion;
 }
 
 export default usePrefersReducedMotion;
