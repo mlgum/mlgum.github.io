@@ -47,7 +47,8 @@ module.exports = {
         icon: 'favicon-32x32.png',
       },
     },
-    `gatsby-plugin-offline`,
+    // gatsby-plugin-offline is gone: its service worker kept serving returning visitors an old copy of the
+    // site after each deploy. static/sw.js replaces it once, clears its caches and unregisters itself.
     {
       resolve: `gatsby-source-filesystem`,
       options: {
